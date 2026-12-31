@@ -13,6 +13,7 @@ python scraper.py --source books
 python scraper.py --source books --max-pages 3
 python scraper.py --source books --max-items 50
 python scraper.py --source quotes --output quotes_demo.csv
+python window.py          # the same in a window
 ```
 
 Output is UTF-8 with BOM, so it opens cleanly in Excel and Sheets.

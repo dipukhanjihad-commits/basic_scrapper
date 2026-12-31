@@ -1,12 +1,12 @@
 @echo off
-rem basic_scrapper: double-click for the menu, or run: startup.bat setup|run|run2|build|clean
+rem basic_scrapper: double-click for the menu, or run: startup.bat setup|run|build|clean
 rem "startup.bat clean /y" cleans without asking.
 setlocal EnableExtensions
 cd /d "%~dp0" || exit /b 1
 title basic_scrapper
 if "%~1"=="" goto menu
 set "ACT="
-for %%A in (setup run run2 build clean) do if /i "%~1"=="%%A" set "ACT=%%A"
+for %%A in (setup run build clean) do if /i "%~1"=="%%A" set "ACT=%%A"
 if not defined ACT (
     echo Unknown option: %~1
     exit /b 1
@@ -18,10 +18,9 @@ exit /b %errorlevel%
 echo.
 echo ==== basic_scrapper ====
 echo   1  Set up the environment
-echo   2  Scrape books
-echo   3  Scrape quotes
-echo   4  Build the exe (single file)
-echo   5  Delete unnecessary files and folders
+echo   2  Run
+echo   3  Build the exe (single file)
+echo   4  Delete unnecessary files and folders
 echo   0  Exit
 set "PICK="
 set /p "PICK=Choose: "
@@ -29,9 +28,8 @@ if not defined PICK exit /b 0
 if "%PICK%"=="0" exit /b 0
 if "%PICK%"=="1" call :setup
 if "%PICK%"=="2" call :run
-if "%PICK%"=="3" call :run2
-if "%PICK%"=="4" call :build
-if "%PICK%"=="5" call :clean
+if "%PICK%"=="3" call :build
+if "%PICK%"=="4" call :clean
 goto menu
 
 :setup
@@ -66,14 +64,7 @@ exit /b 0
 :run
 if not exist ".venv\Scripts\python.exe" call :setup
 if not exist ".venv\Scripts\python.exe" exit /b 1
-".venv\Scripts\python.exe" scraper.py --source books
-if errorlevel 1 echo The program stopped with an error. See the messages above.
-exit /b
-
-:run2
-if not exist ".venv\Scripts\python.exe" call :setup
-if not exist ".venv\Scripts\python.exe" exit /b 1
-".venv\Scripts\python.exe" scraper.py --source quotes
+".venv\Scripts\python.exe" window.py
 if errorlevel 1 echo The program stopped with an error. See the messages above.
 exit /b
 
@@ -86,7 +77,7 @@ if errorlevel 1 (
     exit /b 1
 )
 echo Building, this can take a few minutes ...
-".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --log-level WARN --onefile --console --name scraper --distpath dist --workpath build --specpath build --add-data "%CD%\sources;sources" --python-option "X utf8" scraper.py
+".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --log-level WARN --onefile --noconsole --name scraper --distpath dist --workpath build --specpath build --add-data "%CD%\sources;sources" window.py
 if errorlevel 1 (
     echo The build failed. See the messages above.
     exit /b 1
@@ -98,7 +89,6 @@ if not exist "dist\scraper.exe" (
 if exist "build\" rd /s /q "build"
 echo.
 echo Built: %CD%\dist\scraper.exe
-echo Use it from a terminal: dist\scraper.exe --source books
 exit /b 0
 
 :clean
