@@ -40,3 +40,6 @@ desktop.ini
 # Scraped results (rebuilt by scraper.py)
 books.csv
 quotes.csv
+
+# Built programs
+*.exe
