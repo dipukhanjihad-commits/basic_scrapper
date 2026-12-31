@@ -40,6 +40,3 @@ desktop.ini
 # Scraped results (rebuilt by scraper.py)
 books.csv
 quotes.csv
-
-# Local self-test
-test.py
